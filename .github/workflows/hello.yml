@@ -1,0 +1,21 @@
+name: hello
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look around before fetching the code
+        run: ls -la
+
+      - name: Fetch the repo onto the machine
+        uses: actions/checkout@v4
+
+      - name: Look around after fetching the code
+        run: ls -la
+
+      - name: Show the Python version
+        run: python3 --version
