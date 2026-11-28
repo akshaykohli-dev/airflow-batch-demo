@@ -1,0 +1,29 @@
+# second commit: pushed while run 1 was still waiting, to show the cancel
+name: hello
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look around before fetching the code
+        run: ls -la
+
+      - name: Fetch the repo onto the machine
+        uses: actions/checkout@v4
+
+      - name: Look around after fetching the code
+        run: ls -la
+
+      - name: Show the Python version
+        run: python3 --version
+
+      - name: Wait 30 seconds (demo only, so you can watch a cancel)
+        run: sleep 30
